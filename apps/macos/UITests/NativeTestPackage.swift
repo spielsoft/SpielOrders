@@ -65,7 +65,7 @@ func addOrder(in root: URL, title: String = "Lifecycle optics", date: String? = 
     app.buttons["Open Package"].click()
     let window = app.windows["package.window"]
     XCTAssertTrue(window.waitForExistence(timeout: 10))
-    let opened = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", root.lastPathComponent), object: window)
+    let opened = XCTNSPredicateExpectation(predicate: NSPredicate(format: "title == %@", root.lastPathComponent), object: window)
     XCTAssertEqual(XCTWaiter.wait(for: [opened], timeout: 10), .completed)
 }
 

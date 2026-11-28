@@ -137,9 +137,18 @@ import SpielOrdersKit
             let values = URL.resourceValues(forKeys: [.pathKey, .nameKey], fromBookmarkData: bookmark)
             let name = (values?.path ?? values?.name).map { URL(fileURLWithPath: $0).packageName }
             let target = name.map { "“\($0)”" } ?? "The Package"
-            let failure = error as NSError
-            if failure.domain == NSCocoaErrorDomain,
-               [NSFileNoSuchFileError, NSFileReadNoSuchFileError].contains(failure.code) {
+            func isMissing(_ error: Error) -> Bool {
+                let failure = error as NSError
+                return failure.domain == NSCocoaErrorDomain
+                    && [NSFileNoSuchFileError, NSFileReadNoSuchFileError].contains(failure.code)
+            }
+            // Resolving a bookmark to a deleted folder can report a format error.
+            // Use the recorded location only when a separate check confirms absence.
+            let missingLocation = values?.path.map { path in
+                do { return try !URL(fileURLWithPath: path).checkResourceIsReachable() }
+                catch { return isMissing(error) }
+            } ?? false
+            if isMissing(error) || missingLocation {
                 alert("\(target) couldn’t be found",
                       "The Package folder could not be found. If it was moved or is on a disconnected drive, "
                         + "make it available and choose File → Open Package…",
