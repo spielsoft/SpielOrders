@@ -51,7 +51,7 @@ import CSpielOrders
         XCTAssertTrue(discard.waitForExistence(timeout: 5))
         discard.click()
         XCTAssertTrue(app.buttons["welcome.open"].waitForExistence(timeout: 10))
-        XCTAssertEqual(app.windows["package.window"].label, "SpielOrders")
+        XCTAssertEqual(app.windows["package.window"].title, "SpielOrders")
         XCTAssertNotEqual(app.state, .notRunning)
         XCTAssertFalse(app.textFields["order.editor.title"].exists)
         app.menuBars.menuBarItems["SpielOrders"].click()
