@@ -113,7 +113,7 @@ response checked without depending on live index contents.
 
 ## Contradictions
 
-See [SpielOrders agent instructions](../../AGENTS.md).
+See [Development constraints](constraints.md#contradictions).
 
 ## Enforcement
 

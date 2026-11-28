@@ -84,7 +84,7 @@ Package operations use Rust capabilities.
 
 The desktop reaches Rust only through the generated header. A library capability a
 desktop milestone needs is added to the library and exposed in the header, under the
-public-surface rule in [AGENTS.md](../../AGENTS.md); Swift never reaches around the
+public-surface rule in [Development constraints](../development/constraints.md); Swift never reaches around the
 header. Internals the header does not expose remain free to change.
 
 ## Reuse boundary
