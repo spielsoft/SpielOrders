@@ -85,3 +85,9 @@ distinguishes both from [Desktop acceptance](docs/development/desktop-acceptance
 
 The [first-collection conversion guide](docs/development/first-collection-conversion.md)
 records the boundary between the real archive and disposable test copies.
+
+## Report an issue
+
+Report bugs and request features in [SpielOrders GitHub Issues](https://github.com/spielsoft/SpielOrders/issues). For a bug, include the app and OS versions, steps to reproduce, and what you expected and observed. Use fictional examples. Keep passwords, private files and identifying screenshots out of reports.
+
+[Privacy policy](PRIVACY.md)
